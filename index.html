@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#4338ca">
+<meta name="theme-color" content="#1e2a78">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LabLens Imaging">
@@ -212,27 +212,27 @@ label.f{display:block;font-weight:600;font-size:14px;margin:8px 0 3px}
 .rp .disc{font-size:12px;background:#fff7e6;color:#333}.rp .mt th,.rp .mt td{border-color:#ddd}
 @media print{.rp{border:0;padding:0}body{background:#fff}.keys img{max-height:210px;object-fit:contain}}
 
-/* ===== Blue-to-purple theme: gradient background, bright foreground ===== */
-:root{--bg:#efecff;--card:#fff;--ink:#1b1745;--mute:#5a5792;--line:#d8d2f8;--acc:#6d4aff;--acc2:#4f2fe0;--accbg:#e9e4ff;--cor:#ff4d8d;--cor2:#e0287d;--corbg:#ffe2ee;--sun:#ffd23f;--sunbg:#fff3c4;--cyan:#22d3ee;--cyanbg:#dcf6fb;--sh:0 2px 4px rgba(20,10,80,.12),0 8px 24px rgba(20,10,80,.18)}
-html{background:#4338ca}
-body{background:linear-gradient(160deg,#1e40af 0%,#4338ca 38%,#7c3aed 72%,#c026d3 100%) fixed no-repeat;background-color:#4338ca;color:#fff;min-height:100vh}
+/* ===== Blue-to-purple theme: gradient background, bright foreground (twilight) ===== */
+:root{--bg:#f1eeff;--card:#fff;--ink:#1a1747;--mute:#5a5792;--line:#dcd7f8;--acc:#5b3fd6;--acc2:#4527b8;--accbg:#ebe7ff;--cor:#ff4d8d;--cor2:#e0287d;--corbg:#ffe2ee;--sun:#ffd23f;--sunbg:#fff3c4;--cyan:#22d3ee;--cyanbg:#dcf6fb;--sh:0 2px 4px rgba(15,10,70,.12),0 8px 24px rgba(15,10,70,.18)}
+html{background:#1e2a78}
+body{background:linear-gradient(160deg,#0b1437 0%,#1e2a78 40%,#4b2fa8 75%,#7a3fd0 100%) fixed no-repeat;background-color:#1e2a78;color:#fff;min-height:100vh}
 .card,details.panel,.modal .box,.stat div,.bar{color:var(--ink)}
-main>h2,main h2,.back,main>.lead,main>p,.sect>.lead{color:#fff;text-shadow:0 1px 2px rgba(20,10,80,.35)}
+main>h2,main h2,.back,main>.lead,main>p,.sect>.lead{color:#fff;text-shadow:0 1px 2px rgba(15,10,70,.35)}
 main .card .lead,main .card p,main .card h2,main .card h3{color:inherit;text-shadow:none}
 main .card .lead,main .card .mut{color:var(--mute)}
-h2::before{background:linear-gradient(180deg,#ff4d8d,#ffd23f)}
-.top{background:linear-gradient(115deg,#1e3a9a 0%,#4f46e5 50%,#a21caf 100%);border-image:linear-gradient(90deg,#ff4d8d,#ffd23f,#22d3ee) 1;box-shadow:0 4px 18px rgba(20,10,80,.4)}
-.tabs button{background:rgba(255,255,255,.92);color:var(--acc2);border-color:transparent}
-.tabs button.on{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff;box-shadow:0 4px 12px rgba(255,77,141,.45)}
-.btn.p{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff;box-shadow:0 4px 14px rgba(255,77,141,.45)}
-.btn.s{background:#fff;color:var(--acc2);border:1px solid var(--line)}
-.seg input:checked+span{background:linear-gradient(135deg,#4f2fe0,#8b5cf6);color:#fff;border-color:transparent}
-.toolbar .tool{background:rgba(255,255,255,.95);color:var(--acc2);border-color:transparent}
-.toolbar .tool.on{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff}
+h2::before{background:linear-gradient(180deg,#2dd4bf,#a78bfa)}
+.top{background:linear-gradient(115deg,#0b1437 0%,#1e2a78 55%,#4b2fa8 100%);border-image:linear-gradient(90deg,#2dd4bf,#67e8f9,#a78bfa) 1;box-shadow:0 4px 18px rgba(15,10,70,.4)}
+.tabs button{background:rgba(255,255,255,.92);color:#4527b8;border-color:transparent}
+.tabs button.on{background:linear-gradient(135deg,#14b8a6,#2dd4bf);color:#052e2b;box-shadow:0 4px 12px rgba(45,212,191,.45)}
+.btn.p{background:linear-gradient(135deg,#14b8a6,#2dd4bf);color:#052e2b;box-shadow:0 4px 14px rgba(45,212,191,.45)}
+.btn.s{background:#fff;color:#4527b8;border:1px solid var(--line)}
+.seg input:checked+span{background:linear-gradient(135deg,#4527b8,#5b3fd6);color:#fff;border-color:transparent}
+.toolbar .tool{background:rgba(255,255,255,.95);color:#4527b8;border-color:transparent}
+.toolbar .tool.on{background:linear-gradient(135deg,#14b8a6,#2dd4bf);color:#052e2b}
 .calib.ok{color:#a7f3d0}.calib.no{color:#fde68a}
 .search{background:transparent}
-.cvwrap{box-shadow:0 8px 28px rgba(10,0,60,.5)}
-details.panel[open]{border-color:var(--acc);box-shadow:0 8px 26px rgba(20,10,80,.35)}
+.cvwrap{box-shadow:0 8px 28px rgba(5,0,50,.5)}
+details.panel[open]{border-color:var(--acc);box-shadow:0 8px 26px rgba(15,10,70,.35)}
 .licb{color:var(--ink)}
 
 </style>
