@@ -233,9 +233,10 @@ label.f{display:block;font-weight:600;font-size:14px;margin:8px 0 3px}
     </div>
     <div class="card">
       <h3>Load images from the machine</h3>
-      <p class="lead">Export the study from the X-ray, ultrasound, CT or MRI machine as <b>DICOM</b> (USB, CD or network share), then choose the files or the whole folder. Any brand works.</p>
-      <div class="drop" id="drop"><p>Drop DICOM files here</p><div class="actions"><label class="btn p">Choose files<input type="file" id="fFiles" multiple hidden></label><label class="btn s">Choose a folder<input type="file" id="fDir" webkitdirectory directory multiple hidden></label></div></div>
+      <p class="lead">Export the study from the X-ray, ultrasound, CT or MRI machine as <b>DICOM</b> (USB, CD or network share), then choose the files or the whole folder. Any brand works. <b>JPG and PNG pictures</b> of an X-ray or scan also open here (see the note on measuring below).</p>
+      <div class="drop" id="drop"><p>Drop DICOM files or JPG/PNG pictures here</p><div class="actions"><label class="btn p">Choose files<input type="file" id="fFiles" multiple hidden></label><label class="btn s">Choose a folder<input type="file" id="fDir" webkitdirectory directory multiple hidden></label></div></div>
       <progress id="prog" hidden></progress><p class="small" id="importMsg" hidden></p>
+      <p class="small mut"><b>About pictures:</b> a JPG or PNG has no patient details, no scale and no brightness data, so the app cannot know real sizes. You can still view, adjust, annotate and report on it. For measurements in mm, draw a Length line over something of known size in the picture (a ruler or marker), then press <b>Set scale</b>. A photo of a film taken with a phone can be distorted, so treat its measurements as rough. Use DICOM whenever you can.</p>
     </div>
     <div id="studyList"></div>
     <div class="actions"><button class="btn s" data-act="clear">Clear all images</button></div>
@@ -255,7 +256,7 @@ label.f{display:block;font-weight:600;font-size:14px;margin:8px 0 3px}
     </div>
     <div class="toolbar sec2">
       <select id="preset" aria-label="Window preset"></select>
-      <button class="btn s" data-act="invert">Invert</button><button class="btn s" data-act="rot">Rotate</button><button class="btn s" data-act="flip">Flip</button><button class="btn s" data-act="reset">Reset</button><button class="btn p" data-act="key">＋ Key image</button>
+      <button class="btn s" data-act="invert">Invert</button><button class="btn s" data-act="rot">Rotate</button><button class="btn s" data-act="flip">Flip</button><button class="btn s" data-act="reset">Reset</button><button class="btn s" id="btnCalib" data-act="calib" hidden>Set scale</button><button class="btn p" data-act="key">＋ Key image</button>
     </div>
     <div class="cvwrap" id="cvwrap"><canvas id="cv"></canvas>
       <div class="ov tl" id="ovTL"></div><div class="ov tr" id="ovTR"></div><div class="ov bl" id="ovBL"></div><div class="ov br" id="ovBR"></div>
@@ -1598,8 +1599,28 @@ var DCM = (function () {
     return inst;
   }
 
+  /* ---- ordinary picture files (JPG, PNG) such as exported or photographed films ---- */
+  function fromPicture(name, w, h, rgba) {
+    var px = w * h, grey = true, i, pix;
+    for (i = 0; i < px; i += 5) { var o = i * 4; if (Math.abs(rgba[o] - rgba[o + 1]) > 8 || Math.abs(rgba[o + 1] - rgba[o + 2]) > 8) { grey = false; break; } }
+    if (grey) { pix = new Uint8Array(px); for (i = 0; i < px; i++) pix[i] = rgba[i * 4]; }
+    else { pix = new Uint8Array(px * 3); for (i = 0; i < px; i++) { pix[i * 3] = rgba[i * 4]; pix[i * 3 + 1] = rgba[i * 4 + 1]; pix[i * 3 + 2] = rgba[i * 4 + 2]; } }
+    var uid = 'pic-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    return {
+      img: true, name: name, ds: { elements: {} }, ts: 'picture', tsName: 'Picture file (JPG/PNG)', modality: 'DX', modRaw: 'DX',
+      manufacturer: '', model: '', institution: '', station: '', software: '', studyUID: uid, seriesUID: uid + 's', sopUID: uid,
+      studyDesc: 'Picture file', seriesDesc: name.replace(/\.[^.]+$/, ''), bodyPart: '', protocol: '', seriesNo: 1, instNo: 1,
+      patient: { name: '', id: '', sex: '', age: '', dob: '' }, studyDate: '', accession: '', referrer: '',
+      rows: h, cols: w, bitsA: 8, bitsS: 8, pixRep: 0, spp: grey ? 1 : 3, photo: grey ? 'MONOCHROME2' : 'RGB', planar: 0, nFrames: 1,
+      thickness: null, kvp: null, mas: null, frameTime: null, cineRate: null, echoTime: null, repTime: null, mrField: null, seqName: '',
+      pix: null, big: false, encap: false, supported: true, unsupportedWhy: '', vendor: 'Picture file', spacing: null, spacingSrc: '',
+      pixels: { rgb: !grey, pix: pix }
+    };
+  }
+
   /* ---- per-frame geometry and display parameters, with brand fallbacks ---- */
   function geometry(inst, frame) {
+    if (inst.img) return { spacing: inst.spacing || null, spacingSrc: inst.spacingSrc || '', pos: null, ori: null };
     var ds = inst.ds, sp = null, src = '';
     var ps = nums(ds, 'x00280030');
     if (ps.length >= 2) { sp = [ps[0], ps[1]]; src = 'Pixel Spacing'; }
@@ -1618,6 +1639,7 @@ var DCM = (function () {
     return { spacing: sp, spacingSrc: src, pos: pos.length >= 3 ? pos : null, ori: ori.length >= 6 ? ori : null };
   }
   function display(inst, frame) {
+    if (inst.img) return { slope: 1, intercept: 0, wc: [], ww: [], pad: null, lutShape: '' };
     var ds = inst.ds;
     var slope = n(ds, 'x00281053'), icpt = n(ds, 'x00281052');
     if (slope == null) { var r = fg(ds, frame, 'x00289145', 'x00281053', function (it) { var a = n(it, 'x00281053'); return a == null ? null : [a, n(it, 'x00281052', 0)]; }); if (r) { slope = r[0]; icpt = r[1]; } }
@@ -1696,6 +1718,7 @@ var DCM = (function () {
   }
   /* returns Promise<{w,h,rgb,pix}> where pix holds stored values (not yet rescaled) */
   function decode(inst, frame) {
+    if (inst.img) return Promise.resolve({ w: inst.cols, h: inst.rows, rgb: inst.pixels.rgb, pix: inst.pixels.pix });
     return new Promise(function (resolve, reject) {
       try {
         if (!inst.supported) throw new Error(inst.unsupportedWhy || 'Unsupported image compression');
@@ -1773,7 +1796,7 @@ var DCM = (function () {
     return order;
   }
 
-  return { parse: parse, decode: decode, geometry: geometry, display: display, buildStudies: buildStudies, TS: TS, MOD_NAME: MOD_NAME, modNorm: modNorm };
+  return { parse: parse, fromPicture: fromPicture, decode: decode, geometry: geometry, display: display, buildStudies: buildStudies, TS: TS, MOD_NAME: MOD_NAME, modNorm: modNorm };
 })();
 
 'use strict';
@@ -2210,13 +2233,34 @@ function pickFiles(files) {
       rebuild(); return;
     }
     var f = files[i];
-    if (f.size < 200 || /\.(jpg|jpeg|png|gif|txt|pdf|html?|xml|ini|db)$/i.test(f.name)) { sk++; prog.value = ++done; return setTimeout(function () { next(i + 1); }, 0); }
+    var isPic = /\.(jpe?g|png|webp|bmp)$/i.test(f.name);
+    if (f.size < 200 || /\.(gif|txt|pdf|html?|xml|ini|db)$/i.test(f.name)) { sk++; prog.value = ++done; return setTimeout(function () { next(i + 1); }, 0); }
+    if (isPic) {
+      return readPicture(f).then(function (inst) { D.insts.push(inst); ok++; }).catch(function () { errs.push(f.name + ': could not be opened as a picture'); })
+        .then(function () { prog.value = ++done; setTimeout(function () { next(i + 1); }, 0); });
+    }
     f.arrayBuffer().then(function (buf) {
       try { D.insts.push(DCM.parse(buf, f.name)); ok++; }
       catch (e) { if (/No image/.test(e.message)) sk++; else errs.push(f.name + ': ' + e.message); }
     }).catch(function () { errs.push(f.name + ': could not be opened'); }).then(function () { prog.value = ++done; setTimeout(function () { next(i + 1); }, 0); });
   }
   next(0);
+}
+function readPicture(f) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(f), im = new Image();
+    im.onload = function () {
+      try {
+        var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 4096 / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k)), c = document.createElement('canvas'); c.width = cw; c.height = ch;
+        var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, cw, ch);
+        var d = x.getImageData(0, 0, cw, ch); URL.revokeObjectURL(url);
+        resolve(DCM.fromPicture(f.name, cw, ch, d.data));
+      } catch (e) { URL.revokeObjectURL(url); reject(e); }
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad picture')); };
+    im.src = url;
+  });
 }
 function rebuild() {
   D.studies = DCM.buildStudies(D.insts);
@@ -2419,7 +2463,8 @@ function updateInfo() {
   $('#ovBL').innerHTML = 'Im ' + (V.idx + 1) + '/' + V.series.items.length + '<br>' + esc(ex.join(' · '));
   $('#ovBR').innerHTML = 'W ' + Math.round(V.win.w) + ' L ' + Math.round(V.win.c) + '<br>Zoom ' + Math.round(V.scale * 100) + '%';
   $('#slider').max = V.series.items.length - 1; $('#slider').value = V.idx; $('#slider').hidden = V.series.items.length < 2; $('#playBtn').hidden = V.series.items.length < 2;
-  $('#calib').textContent = g.spacing ? 'Calibrated: ' + g.spacingSrc : 'Not calibrated: distances are in pixels';
+  $('#btnCalib').hidden = !i.img;
+  $('#calib').textContent = g.spacing ? (i.img ? 'Scale set by you: ' : 'Calibrated: ') + g.spacingSrc : (i.img ? 'Picture file, no scale: distances are in pixels. Draw a Length line over something of known size, then press Set scale.' : 'Not calibrated: distances are in pixels');
   $('#calib').className = 'calib ' + (g.spacing ? 'ok' : 'no');
   renderMeas();
 }
@@ -2694,6 +2739,14 @@ document.addEventListener('click', function (e) {
     else if (act === 'save') saveReport();
     else if (act === 'key') addKey();
     else if (act === 'play') play();
+    else if (act === 'calib') {
+      var ln = V.shapes.filter(function (q) { return q.t === 'len'; }).pop(), it0 = cur();
+      if (!ln) { toast('First draw a Length line over something of known size (a ruler or marker), then press Set scale.'); return; }
+      var pxl = Math.sqrt(Math.pow(ln.p[0][0] - ln.p[1][0], 2) + Math.pow(ln.p[0][1] - ln.p[1][1], 2)), mm = parseFloat(String(prompt('How long is that line in real life? Enter the length in millimetres:') || '').replace(',', '.'));
+      if (!(pxl > 0) || !(mm > 0)) { toast('Scale not set'); return; }
+      it0.inst.spacing = [mm / pxl, mm / pxl]; it0.inst.spacingSrc = 'manual, from a known length of ' + mm + ' mm';
+      V.geo = DCM.geometry(it0.inst, 0); V.shapes.forEach(function (q) { if (q.k === key()) q.sp = it0.inst.spacing; }); updateInfo(); draw(); toast('Scale set. Measurements are now in mm. Check them against a second known length.');
+    }
     else if (act === 'invert') { V.invert = !V.invert; if (V.frame) rerender(); }
     else if (act === 'rot') { V.rot = (V.rot + 1) % 4; fitView(); draw(); }
     else if (act === 'flip') { V.flip = !V.flip; draw(); }
