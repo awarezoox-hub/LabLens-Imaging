@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f4f7f7",
-  "theme_color": "#0a6f69",
+  "background_color": "#4338ca",
+  "theme_color": "#4338ca",
   "categories": [
     "health",
     "medical",

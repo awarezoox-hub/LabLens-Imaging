@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a6f69">
+<meta name="theme-color" content="#4338ca">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LabLens Imaging">
@@ -14,13 +14,13 @@
 <link rel="icon" href="icon-192.png">
 <title>LabLens Imaging by BHIS (works offline)</title>
 <style>
-:root{--bg:#f2f8f7;--card:#fff;--ink:#14282b;--mute:#58706f;--line:#dbe5e4;--acc:#0b7f77;--acc2:#0a6f69;--accbg:#dff5f2;--cor:#ff6a3d;--cor2:#d6381a;--corbg:#ffe9df;--sun:#ffb020;--sunbg:#fff3d1;--cyan:#06b6d4;--cyanbg:#dcf6fb;--ok:#15803d;--okbg:#e3f6e8;--warn:#b45309;--warnbg:#fff1d6;--orange:#c2410c;--orangebg:#ffe7d6;--bad:#b91c1c;--badbg:#fde4e4;--info:#1d4ed8;--infobg:#e4edff;--r:14px;--sh:0 1px 2px rgba(10,40,40,.06),0 4px 14px rgba(10,40,40,.05)}
+:root{--bg:#f2f8f7;--card:#fff;--ink:#14282b;--mute:#58706f;--line:#dbe5e4;--acc:#6d4aff;--acc2:#4f2fe0;--accbg:#dff5f2;--cor:#ff6a3d;--cor2:#d6381a;--corbg:#ffe9df;--sun:#ffb020;--sunbg:#fff3d1;--cyan:#06b6d4;--cyanbg:#dcf6fb;--ok:#15803d;--okbg:#e3f6e8;--warn:#b45309;--warnbg:#fff1d6;--orange:#c2410c;--orangebg:#ffe7d6;--bad:#b91c1c;--badbg:#fde4e4;--info:#1d4ed8;--infobg:#e4edff;--r:14px;--sh:0 1px 2px rgba(10,40,40,.06),0 4px 14px rgba(10,40,40,.05)}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1718;--card:#142224;--ink:#e6f0ef;--mute:#9bb3b1;--line:#27403f;--acc:#2dd4bf;--acc2:#5eead4;--accbg:#12403d;--cor:#ff8a65;--cor2:#ff9b7a;--corbg:#43241a;--sun:#fbbf24;--sunbg:#3a2d0e;--cyan:#22d3ee;--cyanbg:#0f3640;--ok:#4ade80;--okbg:#12361f;--warn:#fbbf24;--warnbg:#3b2d0c;--orange:#fb923c;--orangebg:#3d2410;--bad:#f87171;--badbg:#431616;--info:#93b4ff;--infobg:#172a55;--sh:none}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(760px 260px at 105% -30px,rgba(255,106,61,.16),transparent 70%),radial-gradient(700px 300px at -8% 20px,rgba(6,182,212,.14),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:96px}
 .wrap{max-width:860px;margin:0 auto;padding:0 14px}
-.top{background:linear-gradient(115deg,#053f3c 0%,#0a6f69 55%,#0b8a80 100%);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#ff6a3d,#ffb020,#ff6a3d) 1;box-shadow:0 4px 16px rgba(6,60,56,.25)}
-@media (prefers-color-scheme:dark){.top{background:linear-gradient(115deg,#04201f,#0a3f3b 60%,#0b5a54)}}
+.top{background:linear-gradient(115deg,#1e40af 0%,#4f2fe0 55%,#9333ea 100%);color:#fff;position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#ff6a3d,#ffb020,#ff6a3d) 1;box-shadow:0 4px 16px rgba(6,60,56,.25)}
+@media (prefers-color-scheme:dark){.top{background:linear-gradient(115deg,#1e1b4b,#3730a3 60%,#6d28d9)}}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;padding-bottom:10px}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}.logo{background:#fff;border-radius:10px;padding:3px 4px;height:46px;width:auto;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .brand h1{margin:0;font-size:19px;line-height:1.1}.brand p{margin:0;font-size:12px;opacity:.9;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -52,7 +52,7 @@ details.panel>summary::after{content:"";width:9px;height:9px;border-right:2.5px 
 details.panel[open]>summary::after{transform:rotate(45deg)}
 .pi{font-size:20px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:var(--accbg);flex:0 0 auto}.pn{flex:1}
 details.panel:nth-of-type(3n+2) .pi{background:var(--corbg)}details.panel:nth-of-type(3n+3) .pi{background:var(--sunbg)}details.panel:nth-of-type(4n) .pi{background:var(--cyanbg)}
-details.panel[open]{border-color:var(--acc);box-shadow:0 6px 20px rgba(11,127,119,.15)}
+details.panel[open]{border-color:var(--acc);box-shadow:0 6px 20px rgba(109,74,255,.15)}
 .badge{background:linear-gradient(135deg,#d6381a,#c42f15);color:#fff;border-radius:999px;font-size:12px;padding:1px 9px;font-weight:700}
 .pnote{margin:0;padding:0 14px 8px;color:var(--mute);font-size:14px}
 .rows{border-top:1px solid var(--line)}
@@ -154,13 +154,13 @@ textarea{resize:vertical}
 .modebar{display:flex;gap:6px;align-items:center;margin:4px 0 10px;font-size:13px}
 .modebar span{color:var(--mute);margin-right:2px}
 .modebar .mb{border:1.5px solid var(--acc2);background:transparent;color:var(--acc2);border-radius:999px;padding:5px 14px;font:inherit;font-weight:600;cursor:pointer}
-.modebar .mb.on{background:linear-gradient(135deg,#0a6f69,#10958c);color:#fff;border-color:transparent}
+.modebar .mb.on{background:linear-gradient(135deg,#4f2fe0,#8b5cf6);color:#fff;border-color:transparent}
 
 /* ===== LabLens Imaging ===== */
 .mut{color:var(--mute)}.small{font-size:14px}.s{font-size:13px}
 .tabs{display:flex;gap:6px;padding-top:10px}
 .tabs button{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--mute);border-radius:999px;padding:9px 6px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
-.tabs button.on{background:linear-gradient(135deg,#0a6f69,#10958c);border-color:transparent;color:#fff}
+.tabs button.on{background:linear-gradient(135deg,#4f2fe0,#8b5cf6);border-color:transparent;color:#fff}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:16px;text-align:center;margin-top:10px}.drop.over{border-color:var(--acc);background:var(--accbg)}
 .drop p{margin:0 0 6px;color:var(--mute)}
 progress{width:100%;height:8px;margin-top:8px}
@@ -203,14 +203,37 @@ label.f{display:block;font-weight:600;font-size:14px;margin:8px 0 3px}
 .keys figcaption{display:flex;gap:4px;align-items:center;font-size:12px}.keys figcaption input{padding:4px 6px;font-size:12px;min-height:30px}
 .keys.print{grid-template-columns:1fr 1fr}.keys.print figcaption{display:block;color:#444}
 .rp{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:14.5px}
-.rhead{display:flex;gap:14px;align-items:center;border-bottom:3px solid #0a6f69;padding-bottom:10px;margin-bottom:10px}.rlogo{height:64px;background:#fff}.rhead h2{margin:0;font-size:20px;color:#0a6f69}.rhead h2::before{display:none}
+.rhead{display:flex;gap:14px;align-items:center;border-bottom:3px solid #4f2fe0;padding-bottom:10px;margin-bottom:10px}.rlogo{height:64px;background:#fff}.rhead h2{margin:0;font-size:20px;color:#4f2fe0}.rhead h2::before{display:none}
 .fac{font-weight:700}.draft{font-size:12px;color:#b91c1c;font-weight:700;margin-top:2px}
-.rp h3{margin:14px 0 4px;font-size:15px;color:#0a6f69;text-transform:uppercase;letter-spacing:.03em}
+.rp h3{margin:14px 0 4px;font-size:15px;color:#4f2fe0;text-transform:uppercase;letter-spacing:.03em}
 .rpat{width:100%;border-collapse:collapse;font-size:13.5px}.rpat td{border:1px solid #ccc;padding:4px 8px}
-.plain{background:#f0fbf9;border-left:4px solid #0a6f69;padding:6px 12px;margin-top:12px}
+.plain{background:#f0fbf9;border-left:4px solid #4f2fe0;padding:6px 12px;margin-top:12px}
 .sig{margin-top:22px;display:grid;gap:12px}
 .rp .disc{font-size:12px;background:#fff7e6;color:#333}.rp .mt th,.rp .mt td{border-color:#ddd}
 @media print{.rp{border:0;padding:0}body{background:#fff}.keys img{max-height:210px;object-fit:contain}}
+
+/* ===== Blue-to-purple theme: gradient background, bright foreground ===== */
+:root{--bg:#efecff;--card:#fff;--ink:#1b1745;--mute:#5a5792;--line:#d8d2f8;--acc:#6d4aff;--acc2:#4f2fe0;--accbg:#e9e4ff;--cor:#ff4d8d;--cor2:#e0287d;--corbg:#ffe2ee;--sun:#ffd23f;--sunbg:#fff3c4;--cyan:#22d3ee;--cyanbg:#dcf6fb;--sh:0 2px 4px rgba(20,10,80,.12),0 8px 24px rgba(20,10,80,.18)}
+html{background:#4338ca}
+body{background:linear-gradient(160deg,#1e40af 0%,#4338ca 38%,#7c3aed 72%,#c026d3 100%) fixed no-repeat;background-color:#4338ca;color:#fff;min-height:100vh}
+.card,details.panel,.modal .box,.stat div,.bar{color:var(--ink)}
+main>h2,main h2,.back,main>.lead,main>p,.sect>.lead{color:#fff;text-shadow:0 1px 2px rgba(20,10,80,.35)}
+main .card .lead,main .card p,main .card h2,main .card h3{color:inherit;text-shadow:none}
+main .card .lead,main .card .mut{color:var(--mute)}
+h2::before{background:linear-gradient(180deg,#ff4d8d,#ffd23f)}
+.top{background:linear-gradient(115deg,#1e3a9a 0%,#4f46e5 50%,#a21caf 100%);border-image:linear-gradient(90deg,#ff4d8d,#ffd23f,#22d3ee) 1;box-shadow:0 4px 18px rgba(20,10,80,.4)}
+.tabs button{background:rgba(255,255,255,.92);color:var(--acc2);border-color:transparent}
+.tabs button.on{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff;box-shadow:0 4px 12px rgba(255,77,141,.45)}
+.btn.p{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff;box-shadow:0 4px 14px rgba(255,77,141,.45)}
+.btn.s{background:#fff;color:var(--acc2);border:1px solid var(--line)}
+.seg input:checked+span{background:linear-gradient(135deg,#4f2fe0,#8b5cf6);color:#fff;border-color:transparent}
+.toolbar .tool{background:rgba(255,255,255,.95);color:var(--acc2);border-color:transparent}
+.toolbar .tool.on{background:linear-gradient(135deg,#ff4d8d,#ff8a3d);color:#fff}
+.calib.ok{color:#a7f3d0}.calib.no{color:#fde68a}
+.search{background:transparent}
+.cvwrap{box-shadow:0 8px 28px rgba(10,0,60,.5)}
+details.panel[open]{border-color:var(--acc);box-shadow:0 8px 26px rgba(20,10,80,.35)}
+.licb{color:var(--ink)}
 
 </style>
 </head>
@@ -2278,7 +2301,7 @@ function renderStudies() {
     var f = st.first;
     var head = '<div class="card study"><h3>' + esc(studyLabel(st)) + '</h3><div class="meta"><span class="tag mod mod-' + esc(st.modality) + '">' + esc(DCM.MOD_NAME[st.modality] || st.modality) + '</span>' +
       (f.studyDate ? '<span class="tag">' + esc(f.studyDate) + '</span>' : '') + (f.studyDesc ? '<span class="tag">' + esc(f.studyDesc) + '</span>' : '') +
-      '<span class="tag">' + st.series.reduce(function (a, s) { return a + s.items.length; }, 0) + ' images</span></div>' +
+      '<span class="tag">' + (function (n) { return n + ' image' + (n === 1 ? '' : 's'); })(st.series.reduce(function (a, s) { return a + s.items.length; }, 0)) + '</span></div>' +
       '<p class="src">' + esc(f.vendor) + (f.model ? ' · ' + esc(f.model) : '') + (f.institution ? ' · ' + esc(f.institution) : '') + '</p><div class="series">';
     return head + st.series.map(function (se, ri) {
       var g = DCM.geometry(se.first, 0), bad = !se.first.supported;
