@@ -1,5 +1,6 @@
 {
   "v": 1,
+  "requireDevice": true,
   "publicKey": {
     "kty": "EC",
     "crv": "P-256",
@@ -10,7 +11,7 @@
       "verify"
     ]
   },
-  "buyUrl": "https://paystack.shop/pay/7ucxahiieu",
-  "whatsapp": "2349016764762",
-  "trialRuns": 5
+  "buyUrl": "",
+  "whatsapp": "",
+  "trialRuns": 3
 }

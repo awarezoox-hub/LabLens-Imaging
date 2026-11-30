@@ -1,5 +1,5 @@
 /* LabLens Imaging service worker: caches the app so it works with no internet. */
-const VERSION = 'lablensimg-v1.4.0';
+const VERSION = 'lablensimg-v1.6.0';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const FRESH = ['licence-key.json'];
 
@@ -16,6 +16,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
+  if (url.pathname.indexOf('/__bhis/') >= 0) return;
   if (FRESH.some(function (f) { return url.pathname.endsWith(f); })) {
     // network first so licence settings update; cached copy keeps it working offline
     e.respondWith(fetch(e.request).then(function (res) {
