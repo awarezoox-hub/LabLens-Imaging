@@ -1,5 +1,5 @@
 /* LabLens Imaging service worker: caches the app so it works with no internet. */
-const VERSION = 'lablensimg-v1.6.0';
+const VERSION = 'lablensimg-v1.7.0';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const FRESH = ['licence-key.json'];
 
