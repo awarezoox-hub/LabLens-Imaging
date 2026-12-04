@@ -1,6 +1,6 @@
 {
-  "name": "LabLens Imaging by BHIS",
-  "short_name": "LabLens Imaging",
+  "name": "Lablenz Imaging by BHIS",
+  "short_name": "Lablenz Imaging",
   "description": "View X-ray, ultrasound, CT and MRI images, measure, and build structured report drafts. Works offline. Not a diagnosis.",
   "start_url": "./index.html",
   "scope": "./",
